@@ -52,24 +52,45 @@ TRANSLATIONS = {
         'tab_return': "我要歸還 📤",
         'tab_status': "查詢狀態 🔍",
         'btn_borrow': "借出",
+        'btn_long_borrow': "📌 長期借出",
         'btn_return_request': "申請歸還 (待驗收)",
         'btn_confirm_return': "確認入庫 (結案)",
         'btn_not_owner': "非本人",
         'status_avail': "可借出",
         'status_borrowed': "已借出",
+        'status_long_term': "長期借出",
         'status_pending': "待確認",
+        'status_repair': "待修",
         'category_filter': "📂 篩選分類",
+        'status_filter': "🏷️ 篩選狀態",
         'user_filter': "👤 篩選借用人",
         'all_options': "全部顯示",
+        'borrow_mode_label': "📋 選擇借出類型",
+        'borrow_mode_normal': "一般借出",
+        'borrow_mode_long': "長期借出",
+        'label_long_term_note': "📍 長期借出去向 / 備註 (必填)",
+        'ph_long_term_note': "請輸入去向，例：A區產線機台、外借協力廠、客戶端...",
+        'warn_need_note': "⚠️ 請先填寫上方「長期借出去向 / 備註」，即可點擊長期借出。",
+        'note_destination': "去向",
+        'note_before_return': "借出備註",
         'admin_tab_status': "📊 現況",
         'admin_tab_verify': "✅ 歸還驗收",
         'admin_tab_repair': "🔧 待修回",
         'admin_tab_users': "👥 人員",
         'admin_tab_gauges': "➕ 量具",
         'admin_tab_logs': "📝 紀錄",
+        'admin_normal_borrowed': "📥 一般借出中",
+        'admin_long_borrowed': "📌 長期借出歸類",
+        'msg_no_normal_borrowed': "目前無一般借出項目。",
+        'msg_no_long_borrowed': "目前無長期借出項目。",
+        'edit_long_note_expander': "✏️ 修改長期借出去向備註",
+        'select_long_gauge': "選擇要更新的量具",
+        'new_location_note': "新的去向 / 備註",
+        'btn_update_note': "更新備註",
+        'msg_update_note_ok': "去向備註更新成功！",
         'col_id': "編號", 'col_cat': "分類", 'col_spec': "規格",
         'col_user': "目前持有人", 'col_status': "狀態", 'col_time': "借出時間",
-        'col_days': "天數", 'col_note': "備註",
+        'col_days': "天數", 'col_note': "備註 / 去向",
         'msg_no_data': "查無資料", 'msg_success_add': "新增成功", 'msg_success_del': "刪除成功",
         'label_name': "輸入姓名", 'label_id': "量具編號", 'label_cat': "分類", 'label_spec': "規格",
         'label_note': "驗收/異常備註", 'ph_note': "若送修或報廢，請填寫原因...",
@@ -109,24 +130,45 @@ TRANSLATIONS = {
         'tab_return': "Return 📤",
         'tab_status': "Status 🔍",
         'btn_borrow': "Borrow",
+        'btn_long_borrow': "📌 Long-term",
         'btn_return_request': "Request Return",
         'btn_confirm_return': "Confirm & Close",
         'btn_not_owner': "Not Owner",
         'status_avail': "Available",
         'status_borrowed': "Borrowed",
+        'status_long_term': "Long-term Borrowed",
         'status_pending': "Pending Inspection",
+        'status_repair': "Repairing",
         'category_filter': "📂 Filter by Category",
+        'status_filter': "🏷️ Filter by Status",
         'user_filter': "👤 Filter by User",
         'all_options': "Show All",
+        'borrow_mode_label': "📋 Borrow Type",
+        'borrow_mode_normal': "Standard Borrow",
+        'borrow_mode_long': "Long-term Borrow",
+        'label_long_term_note': "📍 Long-term Location / Note (Required)",
+        'ph_long_term_note': "Enter destination, e.g., Line A, Vendor, Customer site...",
+        'warn_need_note': "⚠️ Please enter the destination/note above to enable long-term borrow.",
+        'note_destination': "Location",
+        'note_before_return': "Borrow Note",
         'admin_tab_status': "📊 Dashboard",
         'admin_tab_verify': "✅ Verification",
         'admin_tab_repair': "🔧 Repairing",
         'admin_tab_users': "👥 Users",
         'admin_tab_gauges': "➕ Gauges",
         'admin_tab_logs': "📝 Logs",
+        'admin_normal_borrowed': "📥 Standard Borrowed",
+        'admin_long_borrowed': "📌 Long-term Borrowed",
+        'msg_no_normal_borrowed': "No standard borrowed items.",
+        'msg_no_long_borrowed': "No long-term borrowed items.",
+        'edit_long_note_expander': "✏️ Edit Long-term Location Note",
+        'select_long_gauge': "Select Gauge to Update",
+        'new_location_note': "New Location / Note",
+        'btn_update_note': "Update Note",
+        'msg_update_note_ok': "Location note updated!",
         'col_id': "ID", 'col_cat': "Category", 'col_spec': "Spec",
         'col_user': "Holder", 'col_status': "Status", 'col_time': "Time",
-        'col_days': "Days", 'col_note': "Note",
+        'col_days': "Days", 'col_note': "Note / Location",
         'msg_no_data': "No Data", 'msg_success_add': "Added Successfully", 'msg_success_del': "Deleted Successfully",
         'label_name': "Enter Name", 'label_id': "Gauge ID", 'label_cat': "Category", 'label_spec': "Spec",
         'label_note': "Inspection Note", 'ph_note': "If repair/scrap, enter reason...",
@@ -184,7 +226,6 @@ def get_logs():
     if not data: return pd.DataFrame(columns=['gauge_id', 'action', 'user', 'timestamp'])
 
     df = pd.DataFrame(data).fillna("").astype(str)
-    # 👇 步驟 2：因為我們現在把最新的紀錄插在第 2 列，所以抓出來的資料不用再反轉了！
     return df
 
 
@@ -243,6 +284,12 @@ def update_status(gauge_id, action, user, note=""):
     if action == 'borrow':
         ws_gauges.update(range_name=f'D{row_idx}:G{row_idx}', values=[['已借出', user, now_str, '']])
         log_action = "借出"
+    elif action == 'long_term_borrow':
+        ws_gauges.update(range_name=f'D{row_idx}:G{row_idx}', values=[['長期借出', user, now_str, note]])
+        log_action = f"長期借出 ({note})" if note else "長期借出"
+    elif action == 'update_note':
+        ws_gauges.update(range_name=f'G{row_idx}', values=[[note]])
+        log_action = f"更新長期備註 ({note})"
     elif action == 'return_request':
         ws_gauges.update(range_name=f'D{row_idx}', values=[['待確認']])
         log_action = "申請歸還"
@@ -262,7 +309,6 @@ def update_status(gauge_id, action, user, note=""):
         ws_gauges.update(range_name=f'D{row_idx}:G{row_idx}', values=[['可借出', '', '', '']])
         log_action = f"修復完成 ({note})" if note else "修復完成"
 
-    # 👇 步驟 1 & 3：改用 insert_row 把資料插在第 2 列，並加入錯誤攔截！
     try:
         ws_logs.insert_row([gauge_id, log_action, user, now_str], index=2)
     except Exception as e:
@@ -322,6 +368,24 @@ def main():
             df_gauges = get_gauges()
 
             with tab_borrow:
+                # 借出類型切換：預設一般借出，切換至長期借出時顯示去向備註欄
+                borrow_mode = st.radio(
+                    t['borrow_mode_label'],
+                    [t['borrow_mode_normal'], t['borrow_mode_long']],
+                    horizontal=True
+                )
+                is_long_term = (borrow_mode == t['borrow_mode_long'])
+                long_term_note = ""
+
+                if is_long_term:
+                    long_term_note = st.text_input(
+                        t['label_long_term_note'],
+                        placeholder=t['ph_long_term_note'],
+                        key="long_term_note_input"
+                    )
+                    if not long_term_note.strip():
+                        st.warning(t['warn_need_note'])
+
                 if not df_gauges.empty:
                     categories = [t['all_options']] + list(df_gauges['category'].unique())
                     selected_cat = st.selectbox(t['category_filter'], categories)
@@ -343,9 +407,26 @@ def main():
                         with col1:
                             st.info(f"📍 **{row['id']}** | {row['category']} | 📏 {row['spec']}")
                         with col2:
-                            if st.button(t['btn_borrow'], key=f"borrow_{row['id']}", width="stretch"):
-                                update_status(row['id'], 'borrow', current_user_name)
-                                st.rerun()
+                            if is_long_term:
+                                btn_disabled = not bool(long_term_note.strip())
+                                if st.button(
+                                    t['btn_long_borrow'],
+                                    key=f"long_borrow_{row['id']}",
+                                    disabled=btn_disabled,
+                                    type="primary",
+                                    width="stretch"
+                                ):
+                                    update_status(
+                                        row['id'],
+                                        'long_term_borrow',
+                                        current_user_name,
+                                        note=long_term_note.strip()
+                                    )
+                                    st.rerun()
+                            else:
+                                if st.button(t['btn_borrow'], key=f"borrow_{row['id']}", width="stretch"):
+                                    update_status(row['id'], 'borrow', current_user_name)
+                                    st.rerun()
                 else:
                     st.write(t['msg_no_avail'])
 
@@ -368,15 +449,16 @@ def main():
 
             with tab_return:
                 df_gauges = get_gauges()
+                active_statuses = ['已借出', '長期借出', '待確認']
                 borrowers = [t['all_options']] + list(
-                    df_gauges[df_gauges['status'].isin(['已借出', '待確認'])]['current_user'].unique())
+                    df_gauges[df_gauges['status'].isin(active_statuses)]['current_user'].unique())
                 borrowers = [x for x in borrowers if x]
 
                 col_filter1, col_filter2 = st.columns(2)
                 with col_filter1:
                     selected_user_filter = st.selectbox(t['user_filter'], borrowers)
 
-                borrowed = df_gauges[df_gauges['status'].isin(['已借出', '待確認'])]
+                borrowed = df_gauges[df_gauges['status'].isin(active_statuses)]
                 if selected_user_filter != t['all_options']:
                     borrowed = borrowed[borrowed['current_user'] == selected_user_filter]
 
@@ -387,8 +469,10 @@ def main():
 
                         col1, col2 = st.columns([4, 1])
                         with col1:
+                            prefix = f"📌 [{t['status_long_term']}] " if row['status'] == '長期借出' else ""
                             status_text = f" ({t['status_pending']})" if row['status'] == '待確認' else ""
-                            info_text = f"📍 {row['id']} | {row['category']} [{row['spec']}] - 👤 {row['current_user']} ({days} {t['days_unit']}){status_text}"
+                            note_text = f" | 📝 {t['note_destination']}: {row['note']}" if row['note'] else ""
+                            info_text = f"{prefix}📍 {row['id']} | {row['category']} [{row['spec']}] - 👤 {row['current_user']} ({days} {t['days_unit']}){status_text}{note_text}"
 
                             if row['status'] == '待確認':
                                 st.warning(info_text + " ⏳")
@@ -412,11 +496,27 @@ def main():
             with tab_status:
                 st.subheader(t['tab_status'])
                 if not df_gauges.empty:
-                    view_df = df_gauges[
-                        ['id', 'category', 'spec', 'status', 'current_user', 'borrow_time', 'note']].copy()
-                    view_df.columns = [t['col_id'], t['col_cat'], t['col_spec'], t['col_status'], t['col_user'],
-                                       t['col_time'], t['col_note']]
-                    st.dataframe(view_df, width="stretch")
+                    status_map = {
+                        t['all_options']: None,
+                        t['status_avail']: '可借出',
+                        t['status_borrowed']: '已借出',
+                        t['status_long_term']: '長期借出',
+                        t['status_pending']: '待確認',
+                        t['status_repair']: '待修',
+                    }
+                    selected_status_label = st.selectbox(t['status_filter'], list(status_map.keys()))
+                    filtered_df = df_gauges.copy()
+                    if status_map[selected_status_label]:
+                        filtered_df = filtered_df[filtered_df['status'] == status_map[selected_status_label]]
+
+                    if not filtered_df.empty:
+                        view_df = filtered_df[
+                            ['id', 'category', 'spec', 'status', 'current_user', 'borrow_time', 'note']].copy()
+                        view_df.columns = [t['col_id'], t['col_cat'], t['col_spec'], t['col_status'], t['col_user'],
+                                           t['col_time'], t['col_note']]
+                        st.dataframe(view_df, width="stretch")
+                    else:
+                        st.info(t['msg_no_data'])
                 else:
                     st.info(t['msg_no_data'])
 
@@ -431,13 +531,46 @@ def main():
 
             with tab1:
                 df_gauges = get_gauges()
-                borrowed = df_gauges[df_gauges['status'] == '已借出'].copy()
-                if not borrowed.empty:
-                    borrowed['Days'] = borrowed['borrow_time'].apply(calculate_days)
-                    display_df = borrowed[['id', 'category', 'spec', 'current_user', 'Days']]
-                    st.dataframe(display_df, width="stretch")
+
+                # 1. 一般借出中
+                st.markdown(f"#### {t['admin_normal_borrowed']}")
+                normal_borrowed = df_gauges[df_gauges['status'] == '已借出'].copy()
+                if not normal_borrowed.empty:
+                    normal_borrowed['Days'] = normal_borrowed['borrow_time'].apply(calculate_days)
+                    display_normal = normal_borrowed[['id', 'category', 'spec', 'current_user', 'borrow_time', 'Days']].copy()
+                    display_normal.columns = [t['col_id'], t['col_cat'], t['col_spec'], t['col_user'], t['col_time'], t['col_days']]
+                    st.dataframe(display_normal, width="stretch")
                 else:
-                    st.success(t['msg_no_borrowed'])
+                    st.success(t['msg_no_normal_borrowed'])
+
+                st.divider()
+
+                # 2. 長期借出歸類 (含去向備註與即時修改功能)
+                st.markdown(f"#### {t['admin_long_borrowed']}")
+                long_borrowed = df_gauges[df_gauges['status'] == '長期借出'].copy()
+                if not long_borrowed.empty:
+                    long_borrowed['Days'] = long_borrowed['borrow_time'].apply(calculate_days)
+                    display_long = long_borrowed[['id', 'category', 'spec', 'current_user', 'borrow_time', 'Days', 'note']].copy()
+                    display_long.columns = [t['col_id'], t['col_cat'], t['col_spec'], t['col_user'], t['col_time'], t['col_days'], t['col_note']]
+                    st.dataframe(display_long, width="stretch")
+
+                    with st.expander(t['edit_long_note_expander']):
+                        long_options = [f"{r['id']} | {r['category']} ({r['current_user']})" for _, r in long_borrowed.iterrows()]
+                        selected_long = st.selectbox(t['select_long_gauge'], long_options, key="admin_edit_long_sel")
+                        target_id = selected_long.split(" | ")[0]
+                        current_note_val = long_borrowed[long_borrowed['id'] == target_id]['note'].values[0]
+
+                        updated_note = st.text_input(
+                            t['new_location_note'],
+                            value=current_note_val,
+                            key=f"admin_edit_note_{target_id}"
+                        )
+                        if st.button(t['btn_update_note'], key="admin_btn_update_note"):
+                            update_status(target_id, 'update_note', t['role_admin'], note=updated_note.strip())
+                            st.success(t['msg_update_note_ok'])
+                            st.rerun()
+                else:
+                    st.info(t['msg_no_long_borrowed'])
 
             with tab_verify:
                 st.subheader(t['admin_tab_verify'])
@@ -452,6 +585,8 @@ def main():
                             with c1:
                                 st.write(f"**{t['col_spec']}:** {row['spec']}")
                                 st.write(f"**{t['original_borrower']}:** {row['current_user']}")
+                                if row['note']:
+                                    st.write(f"**{t['note_before_return']}:** {row['note']}")
                             with c2:
                                 note = st.text_input(t['label_note'], placeholder=t['ph_note'], key=f"note_{row['id']}")
                             with c3:
@@ -546,7 +681,7 @@ def main():
             with tab4:
                 st.dataframe(get_logs(), width="stretch")
 
-    # 👇 更新官方最新語法 st.html，完美封鎖手機鍵盤跳出
+    # 封鎖手機下拉選單跳出鍵盤
     st.html(
         """
         <script>
